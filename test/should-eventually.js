@@ -1,5 +1,9 @@
 import './support/setup.js';
-import {shouldPass, shouldFail} from './support/common.js';
+import {
+  shouldPass,
+  shouldFail,
+  shouldNotifyFalsyRejection
+} from './support/common.js';
 
 describe('Fulfillment value assertions:', () => {
   let promise = null;
@@ -110,6 +114,12 @@ describe('Fulfillment value assertions:', () => {
     it('.fulfilled.and.notify(done)', (done) => {
       Promise.resolve().should.be.fulfilled.and.notify(done);
     });
+  });
+
+  describe('.eventually.equal(42).notify(done) with a falsy rejection reason', () => {
+    shouldNotifyFalsyRejection((p, done) =>
+      p.should.eventually.equal(42).notify(done)
+    );
   });
 
   describe('On a promise fulfilled with the number 42:', () => {

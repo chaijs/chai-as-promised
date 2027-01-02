@@ -1,6 +1,10 @@
 import './support/setup.js';
 import {expect} from 'chai';
-import {shouldPass, shouldFail} from './support/common.js';
+import {
+  shouldPass,
+  shouldFail,
+  shouldNotifyFalsyRejection
+} from './support/common.js';
 
 describe('Promise-specific extensions:', () => {
   let promise = null;
@@ -619,18 +623,10 @@ describe('Promise-specific extensions:', () => {
         promise.should.notify(assertingDoneFactory(done));
       });
     });
-  });
 
-  describe('.should.notify with a falsy rejection reason', () => {
-    for (const reason of [undefined, null, false, 0, '']) {
-      it(`reports ${JSON.stringify(reason)} as a failure`, async () => {
-        const failure = await new Promise((resolve) => {
-          Promise.reject(reason).should.notify(resolve);
-        });
-        expect(failure).to.be.an.instanceOf(Error);
-        expect(failure).to.have.property('cause', reason);
-      });
-    }
+    describe('.should.notify(done) with a falsy rejection reason', () => {
+      shouldNotifyFalsyRejection((p, done) => p.should.notify(done));
+    });
   });
 
   describe('.should.notify with chaining (GH-3)', () => {

@@ -1,3 +1,29 @@
+import {expect} from 'chai';
+
+const falsyReasons = [undefined, null, false, 0, ''];
+
+function describeReason(reason) {
+  return typeof reason === 'string' ? `'${reason}'` : String(reason);
+}
+
+// `notifier(promise, callback)` should route `promise` through a `notify(callback)` call.
+export function shouldNotifyFalsyRejection(notifier) {
+  for (const reason of falsyReasons) {
+    it(`should fail the test when rejected with ${describeReason(reason)}`, (done) => {
+      notifier(Promise.reject(reason), (err) => {
+        try {
+          expect(err).to.be.an.instanceOf(Error);
+          expect(err.message).to.include('Promise rejected with');
+          expect(err).to.have.property('cause', reason);
+          done();
+        } catch (assertionError) {
+          done(assertionError);
+        }
+      });
+    });
+  }
+}
+
 export function shouldPass(promiseProducer) {
   it('should return a fulfilled promise', (done) => {
     promiseProducer().then(

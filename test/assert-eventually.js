@@ -1,5 +1,9 @@
 import './support/setup.js';
-import {shouldPass, shouldFail} from './support/common.js';
+import {
+  shouldPass,
+  shouldFail,
+  shouldNotifyFalsyRejection
+} from './support/common.js';
 import {assert, expect} from 'chai';
 
 describe('Assert interface with eventually extender:', () => {
@@ -27,6 +31,12 @@ describe('Assert interface with eventually extender:', () => {
     it('.eventually.include(promiseForArray, arrayMember)', (done) => {
       assert.eventually.include(Promise.resolve([1, 2, 3]), 1).notify(done);
     });
+  });
+
+  describe('.eventually.equal(promise, 42).notify(done) with a falsy rejection reason', () => {
+    shouldNotifyFalsyRejection((p, done) =>
+      assert.eventually.equal(p, 42).notify(done)
+    );
   });
 
   describe('On a promise fulfilled with the number 42', () => {
