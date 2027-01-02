@@ -585,6 +585,23 @@ describe('Promise-specific extensions:', () => {
     });
   });
 
+  for (const reason of [null, undefined]) {
+    describe(`when the promise is rejected with ${reason}`, () => {
+      describe('.rejectedWith(TypeError)', () => {
+        shouldFail({
+          op: () => Promise.reject(reason).should.be.rejectedWith(TypeError),
+          message: "expected promise to be rejected with 'TypeError'"
+        });
+      });
+
+      describe('.not.rejectedWith(TypeError)', () => {
+        shouldPass(() =>
+          Promise.reject(reason).should.not.be.rejectedWith(TypeError)
+        );
+      });
+    });
+  }
+
   describe('.should.notify with chaining (GH-3)', () => {
     describe('the original promise is fulfilled', () => {
       beforeEach(() => {
