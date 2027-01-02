@@ -578,29 +578,48 @@ describe('Promise-specific extensions:', () => {
       });
     });
 
+    describe('with null error', () => {
+      beforeEach(() => {
+        promise = Promise.reject(null);
+      });
+
+      describe('.rejectedWith(TypeError)', () => {
+        shouldFail({
+          op: () => promise.should.be.rejectedWith(TypeError),
+          message:
+            "to be rejected with 'TypeError' but it was rejected with null"
+        });
+      });
+
+      describe('.not.rejectedWith(TypeError)', () => {
+        shouldPass(() => promise.should.not.be.rejectedWith(TypeError));
+      });
+    });
+
+    describe('with undefined error', () => {
+      beforeEach(() => {
+        promise = Promise.reject();
+      });
+
+      describe('.rejectedWith(TypeError)', () => {
+        shouldFail({
+          op: () => promise.should.be.rejectedWith(TypeError),
+          message:
+            "to be rejected with 'TypeError' but it was rejected with undefined"
+        });
+      });
+
+      describe('.not.rejectedWith(TypeError)', () => {
+        shouldPass(() => promise.should.not.be.rejectedWith(TypeError));
+      });
+    });
+
     describe('.should.notify(done)', () => {
       it('should fail the test with the original error', (done) => {
         promise.should.notify(assertingDoneFactory(done));
       });
     });
   });
-
-  for (const reason of [null, undefined]) {
-    describe(`when the promise is rejected with ${reason}`, () => {
-      describe('.rejectedWith(TypeError)', () => {
-        shouldFail({
-          op: () => Promise.reject(reason).should.be.rejectedWith(TypeError),
-          message: "expected promise to be rejected with 'TypeError'"
-        });
-      });
-
-      describe('.not.rejectedWith(TypeError)', () => {
-        shouldPass(() =>
-          Promise.reject(reason).should.not.be.rejectedWith(TypeError)
-        );
-      });
-    });
-  }
 
   describe('.should.notify with chaining (GH-3)', () => {
     describe('the original promise is fulfilled', () => {

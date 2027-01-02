@@ -290,6 +290,20 @@ describe('Assert interface:', () => {
       });
     });
 
+    describe('with null error', () => {
+      beforeEach(() => {
+        promise = Promise.reject(null);
+      });
+
+      describe('.isRejected(promise, TypeError)', () => {
+        shouldFail({
+          op: () => assert.isRejected(promise, TypeError),
+          message:
+            "to be rejected with 'TypeError' but it was rejected with null"
+        });
+      });
+    });
+
     describe('with undefined error', () => {
       beforeEach(() => {
         promise = Promise.reject();
@@ -301,6 +315,14 @@ describe('Assert interface:', () => {
         shouldFail({
           op: () => assert.isRejected(promise, 'Error'),
           message: "to be rejected with an error including 'Error' but got ''"
+        });
+      });
+
+      describe('.isRejected(promise, TypeError)', () => {
+        shouldFail({
+          op: () => assert.isRejected(promise, TypeError),
+          message:
+            "to be rejected with 'TypeError' but it was rejected with undefined"
         });
       });
     });
