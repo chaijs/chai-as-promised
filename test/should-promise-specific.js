@@ -621,6 +621,18 @@ describe('Promise-specific extensions:', () => {
     });
   });
 
+  describe('.should.notify with a falsy rejection reason', () => {
+    for (const reason of [undefined, null, false, 0, '']) {
+      it(`reports ${JSON.stringify(reason)} as a failure`, async () => {
+        const failure = await new Promise((resolve) => {
+          Promise.reject(reason).should.notify(resolve);
+        });
+        expect(failure).to.be.an.instanceOf(Error);
+        expect(failure).to.have.property('cause', reason);
+      });
+    }
+  });
+
   describe('.should.notify with chaining (GH-3)', () => {
     describe('the original promise is fulfilled', () => {
       beforeEach(() => {
