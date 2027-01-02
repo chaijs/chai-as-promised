@@ -1,6 +1,10 @@
 import './support/setup.js';
 import {expect} from 'chai';
-import {shouldPass, shouldFail} from './support/common.js';
+import {
+  shouldPass,
+  shouldFail,
+  shouldNotifyFalsyRejection
+} from './support/common.js';
 
 describe('Promise-specific extensions:', () => {
   let promise = null;
@@ -618,6 +622,10 @@ describe('Promise-specific extensions:', () => {
       it('should fail the test with the original error', (done) => {
         promise.should.notify(assertingDoneFactory(done));
       });
+    });
+
+    describe('.should.notify(done) with a falsy rejection reason', () => {
+      shouldNotifyFalsyRejection((p, done) => p.should.notify(done));
     });
   });
 
