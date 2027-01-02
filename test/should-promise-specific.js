@@ -578,6 +578,42 @@ describe('Promise-specific extensions:', () => {
       });
     });
 
+    describe('with null error', () => {
+      beforeEach(() => {
+        promise = Promise.reject(null);
+      });
+
+      describe('.rejectedWith(TypeError)', () => {
+        shouldFail({
+          op: () => promise.should.be.rejectedWith(TypeError),
+          message:
+            "to be rejected with 'TypeError' but it was rejected with null"
+        });
+      });
+
+      describe('.not.rejectedWith(TypeError)', () => {
+        shouldPass(() => promise.should.not.be.rejectedWith(TypeError));
+      });
+    });
+
+    describe('with undefined error', () => {
+      beforeEach(() => {
+        promise = Promise.reject();
+      });
+
+      describe('.rejectedWith(TypeError)', () => {
+        shouldFail({
+          op: () => promise.should.be.rejectedWith(TypeError),
+          message:
+            "to be rejected with 'TypeError' but it was rejected with undefined"
+        });
+      });
+
+      describe('.not.rejectedWith(TypeError)', () => {
+        shouldPass(() => promise.should.not.be.rejectedWith(TypeError));
+      });
+    });
+
     describe('.should.notify(done)', () => {
       it('should fail the test with the original error', (done) => {
         promise.should.notify(assertingDoneFactory(done));
